@@ -1,0 +1,51 @@
+<div class="calendar-note-wrapper">
+    <div class="calendar-header">
+        <h2>Calendario</h2>
+        <div class="month-controls">
+            <button (click)="previousMonth()" class="nav-button">⟨ Anterior</button>
+            <span>{{ currentMonthName }} {{ currentYear }}</span>
+            <button (click)="nextMonth()" class="nav-button">Siguiente ⟩</button>
+        </div>
+    </div>
+
+    <div class="calendar-note-container">
+        <!-- Calendario (siempre visible) -->
+        <div class="calendar-column">
+            <table class="calendar">
+                <thead>
+                    <tr>
+                        <th>Dom</th>
+                        <th>Lun</th>
+                        <th>Mar</th>
+                        <th>Mié</th>
+                        <th>Jue</th>
+                        <th>Vie</th>
+                        <th>Sáb</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let week of daysMatrix">
+                        <td *ngFor="let day of week" [class.selected]="day === selectedDay" [class.today]="isToday(day)"
+                            [class.has-note]="hasNote(day)" (click)="selectDay(day)">
+                            {{ day !== 0 ? day : '' }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Panel de notas -->
+
+        <div class="note-column" *ngIf="showNotePanel">
+            <h2>Nota para el día {{ selectedDay }}</h2>
+            <textarea #noteText placeholder="Escribe tu nota aquí...">
+        {{ notes[getDateKey(selectedDay!)] || '' }}
+      </textarea>
+            <div class="note-buttons">
+                <button (click)="regresar()">Regresar</button>
+                <button (click)="saveNote(noteText.value)">Guardar</button>
+                <button>Editar</button>
+            </div>
+        </div>
+    </div>
+</div>
